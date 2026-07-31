@@ -1,5 +1,6 @@
 <core:FragmentDefinition xmlns="sap.m"
-    xmlns:core="sap.ui.core">
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified">
     <Dialog title="Edit Employee" id="editEmployeeDialog">
         <content>
             <VBox class="sapUiSmallMargin">
@@ -17,7 +18,7 @@
                 </HBox>
                 <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
                     <Label text="Department" required="true"></Label>
-                    <ComboBox id="editEmployeeDepartmentComboBox" items="{collabsphereModel>/collabSphereDepartment}">
+                    <ComboBox id="editEmployeeDepartmentComboBox" items="{collabsphereModel>/collabSphereDepartment}" selectionChange=".onEditEmployeeDepartmentChange">
                         <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>departmentName}"></core:Item>
                     </ComboBox>
                 </HBox>
@@ -26,6 +27,33 @@
                     <ComboBox id="editEmployeePositionComboBox" items="{collabsphereModel>/collabSphereEmployeePosition}">
                         <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>positionName}"></core:Item>
                     </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Profile Picture"></Label>
+                    <u:FileUploader
+                        id="editEmployeeProfileUploader"
+                        name="editEmployeeProfileUploader"
+                        fileType="jpg,jpeg,png"
+                        buttonOnly="true"
+                        buttonText="Upload Profile Picture"
+                        icon="sap-icon://upload"
+                        style="Emphasized"
+                        change=".onEditEmployeeProfileFileChange">
+                    </u:FileUploader>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Resume"></Label>
+                    <u:FileUploader
+                        id="editEmployeeResumeUploader"
+                        name="editEmployeeResumeUploader"
+                        multiple="true"
+                        fileType="pdf,doc,docx"
+                        buttonOnly="true"
+                        buttonText="Upload Resume"
+                        icon="sap-icon://upload"
+                        style="Emphasized"
+                        change=".onEditEmployeeResumeFileChange">
+                    </u:FileUploader>
                 </HBox>
             </VBox>
         </content>
