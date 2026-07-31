@@ -25,6 +25,19 @@
           "odataVersion": "4.0"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "comcollabspheresettings-display": {
+          "semanticObject": "comcollabspheresettings",
+          "action": "display",
+          "title": "{{comcollabspheresettings-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -49,7 +62,9 @@
       "minUI5Version": "1.148.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.unified": {},
+        "sap.ui.layout": {}
       }
     },
     "contentDensities": {

@@ -5,8 +5,10 @@ sap.ui.define(
     "sap/m/MessageToast",
     "sap/m/MessageBox",
     "sap/m/Dialog",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator",
   ],
-  (Controller, Fragment, MessageToast, MessageBox, Dialog) => {
+  (Controller, Fragment, MessageToast, MessageBox, Dialog, Filter, FilterOperator) => {
     "use strict";
 
     return Controller.extend(
@@ -49,22 +51,106 @@ sap.ui.define(
               ? "sap-icon://status-positive"
               : "sap-icon://status-negative";
           },
+
+          formatEmployeeProfileSrc: function (sProfile, sMediaType) {
+            if (!sProfile) {
+              return undefined;
+            }
+            return `data:${sMediaType || "image/png"};base64,${sProfile}`;
+          },
+
+          formatEmployeeInitials: function (sFullName) {
+            if (!sFullName) {
+              return "";
+            }
+            return sFullName.trim().charAt(0).toUpperCase();
+          },
         },
 
         // ComboBoxes bound to an OData list load their items asynchronously.
         // Calling setSelectedKey() before that list has arrived silently
         // does nothing, since there's no matching Item yet to select.
+        // requestContexts() resolves immediately if data is already cached,
+        // and properly awaits a fresh fetch after a filter change, so it's
+        // safe to call every time rather than guessing whether items are
+        // already loaded.
         async _waitForComboBoxItems(oComboBox) {
-          if (oComboBox.getItems().length > 0) {
-            return;
-          }
           const oBinding = oComboBox.getBinding("items");
           if (!oBinding) {
             return;
           }
-          await new Promise((resolve) => {
-            oBinding.attachEventOnce("dataReceived", resolve);
+          await oBinding.requestContexts();
+        },
+
+        // Restricts the Position ComboBox to positions belonging to the
+        // selected department. Clearing the department shows all positions
+        // again rather than an empty list.
+        _filterPositionsByDepartment(oPositionComboBox, sDepartmentID) {
+          const oBinding = oPositionComboBox.getBinding("items");
+          if (!oBinding) {
+            return;
+          }
+          oBinding.filter(
+            sDepartmentID
+              ? new Filter("department_ID", FilterOperator.EQ, sDepartmentID)
+              : [],
+          );
+        },
+
+        // Reads a native File as base64 (stripping the data: URL prefix),
+        // for sending as Edm.Binary/LargeBinary in an OData action payload.
+        _readFileAsBase64(oFile) {
+          return new Promise((resolve, reject) => {
+            const oReader = new FileReader();
+            oReader.onload = () => {
+              const sBase64 = oReader.result.split(",")[1];
+              resolve(sBase64);
+            };
+            oReader.onerror = reject;
+            oReader.readAsDataURL(oFile);
           });
+        },
+
+        async onEmployeeProfileFileChange(oEvent) {
+          const oFile = oEvent.getParameter("files")?.[0];
+          if (!oFile) {
+            return;
+          }
+          this.sEmployeeProfileBase64 = await this._readFileAsBase64(oFile);
+          this.sEmployeeProfileMediaType = oFile.type;
+        },
+
+        async onEmployeeResumeFileChange(oEvent) {
+          const aFiles = Array.from(oEvent.getParameter("files") || []);
+          this.aEmployeeResumeAttachments = await Promise.all(
+            aFiles.map(async (oFile) => ({
+              fileName: oFile.name,
+              mediaType: oFile.type,
+              file: await this._readFileAsBase64(oFile),
+              fileSize: oFile.size,
+            })),
+          );
+        },
+
+        async onEditEmployeeProfileFileChange(oEvent) {
+          const oFile = oEvent.getParameter("files")?.[0];
+          if (!oFile) {
+            return;
+          }
+          this.sEditEmployeeProfileBase64 = await this._readFileAsBase64(oFile);
+          this.sEditEmployeeProfileMediaType = oFile.type;
+        },
+
+        async onEditEmployeeResumeFileChange(oEvent) {
+          const aFiles = Array.from(oEvent.getParameter("files") || []);
+          this.aEditEmployeeResumeAttachments = await Promise.all(
+            aFiles.map(async (oFile) => ({
+              fileName: oFile.name,
+              mediaType: oFile.type,
+              file: await this._readFileAsBase64(oFile),
+              fileSize: oFile.size,
+            })),
+          );
         },
 
         async onSideNavigationToggle(oEvent) {
@@ -92,6 +178,11 @@ sap.ui.define(
             });
             this.getView().addDependent(this.oAddDepartmentDialog);
           }
+          // The dialog instance is cached and reused, so clear out whatever
+          // was left over from the last time it was opened.
+          Fragment.byId("addDepartmentDialog", "departmentNameInput").setValue(
+            "",
+          );
           this.oAddDepartmentDialog.open();
         },
 
@@ -221,7 +312,20 @@ sap.ui.define(
             });
             this.getView().addDependent(this.oEmployeePositionCreateDialog);
           }
+          // The dialog instance is cached and reused, so clear out whatever
+          // was left over from the last time it was opened.
+          Fragment.byId("createEmployeePositionDialog", "positionCreation").setValue(
+            "",
+          );
+          Fragment.byId(
+            "createEmployeePositionDialog",
+            "positionDepartmentComboBox",
+          ).setSelectedKey("");
           this.oEmployeePositionCreateDialog.open();
+        },
+
+        async onCancelCreateEmployeePosition() {
+          this.oEmployeePositionCreateDialog.close();
         },
 
         async onCreateEmployeePosition(oEvent) {
@@ -369,11 +473,47 @@ sap.ui.define(
             });
             this.getView().addDependent(this.oAddEmployeeDialog);
           }
+          // The dialog instance is cached and reused, so clear out whatever
+          // was left over from the last time it was opened.
+          Fragment.byId("addEmployeeDialog", "employeeFirstNameInput").setValue(
+            "",
+          );
+          Fragment.byId("addEmployeeDialog", "employeeLastNameInput").setValue(
+            "",
+          );
+          Fragment.byId("addEmployeeDialog", "employeeEmailInput").setValue("");
+          Fragment.byId(
+            "addEmployeeDialog",
+            "employeeDepartmentComboBox",
+          ).setSelectedKey("");
+          const oPositionComboBox = Fragment.byId(
+            "addEmployeeDialog",
+            "employeePositionComboBox",
+          );
+          oPositionComboBox.setSelectedKey("");
+          this._filterPositionsByDepartment(oPositionComboBox, "");
+          Fragment.byId("addEmployeeDialog", "employeeProfileUploader").clear();
+          Fragment.byId("addEmployeeDialog", "employeeResumeUploader").clear();
+          this.sEmployeeProfileBase64 = null;
+          this.sEmployeeProfileMediaType = null;
+          this.aEmployeeResumeAttachments = [];
           this.oAddEmployeeDialog.open();
         },
 
         async onCancelCreateEmployee() {
           this.oAddEmployeeDialog.close();
+        },
+
+        onEmployeeDepartmentChange(oEvent) {
+          const sDepartmentID = oEvent.getSource().getSelectedKey();
+          const oPositionComboBox = Fragment.byId(
+            "addEmployeeDialog",
+            "employeePositionComboBox",
+          );
+          // The previously selected position may not belong to the newly
+          // chosen department, so it can't be trusted anymore.
+          oPositionComboBox.setSelectedKey("");
+          this._filterPositionsByDepartment(oPositionComboBox, sDepartmentID);
         },
 
         async onCreateEmployee() {
@@ -407,9 +547,9 @@ sap.ui.define(
               email: sEmail,
               department: sDepartmentID,
               position: sPositionID,
-              // Resume upload isn't wired up yet; the backend only requires
-              // the array to be present, not non-empty.
-              resume: [],
+              resume: this.aEmployeeResumeAttachments || [],
+              profile: this.sEmployeeProfileBase64 || null,
+              profileMediaType: this.sEmployeeProfileMediaType || null,
             });
             await oAction.execute();
             this.oAddEmployeeDialog.close();
@@ -467,14 +607,42 @@ sap.ui.define(
             "editEmployeeDialog",
             "editEmployeePositionComboBox",
           );
-          await Promise.all([
-            this._waitForComboBoxItems(oDepartmentComboBox),
-            this._waitForComboBoxItems(oPositionComboBox),
-          ]);
+          await this._waitForComboBoxItems(oDepartmentComboBox);
           oDepartmentComboBox.setSelectedKey(sDepartmentID || "");
+
+          // Filter positions to this department before selecting, so the
+          // current position is guaranteed to exist in the (filtered) list.
+          this._filterPositionsByDepartment(oPositionComboBox, sDepartmentID);
+          await this._waitForComboBoxItems(oPositionComboBox);
           oPositionComboBox.setSelectedKey(sPositionID || "");
 
+          Fragment.byId(
+            "editEmployeeDialog",
+            "editEmployeeProfileUploader",
+          ).clear();
+          Fragment.byId(
+            "editEmployeeDialog",
+            "editEmployeeResumeUploader",
+          ).clear();
+          // No new file selected yet — Save will send null/[] for these,
+          // which the backend treats as "leave the existing data alone".
+          this.sEditEmployeeProfileBase64 = null;
+          this.sEditEmployeeProfileMediaType = null;
+          this.aEditEmployeeResumeAttachments = [];
+
           this.oEditEmployeeDialog.open();
+        },
+
+        onEditEmployeeDepartmentChange(oEvent) {
+          const sDepartmentID = oEvent.getSource().getSelectedKey();
+          const oPositionComboBox = Fragment.byId(
+            "editEmployeeDialog",
+            "editEmployeePositionComboBox",
+          );
+          // The previously selected position may not belong to the newly
+          // chosen department, so it can't be trusted anymore.
+          oPositionComboBox.setSelectedKey("");
+          this._filterPositionsByDepartment(oPositionComboBox, sDepartmentID);
         },
 
         async onSaveEditEmployee() {
@@ -509,7 +677,11 @@ sap.ui.define(
               email: sEmail,
               department: sDepartmentID,
               position: sPositionID,
-              resume: [],
+              // An empty array/null here (i.e. no new file chosen) leaves
+              // the existing resume/profile untouched on the backend.
+              resume: this.aEditEmployeeResumeAttachments || [],
+              profile: this.sEditEmployeeProfileBase64 || null,
+              profileMediaType: this.sEditEmployeeProfileMediaType || null,
             });
             await oAction.execute();
             this.oEditEmployeeDialog.close();
@@ -559,6 +731,70 @@ sap.ui.define(
               },
             },
           );
+        },
+
+        async onViewEmployeeDetails(oEvent) {
+          const sEmployeeId = oEvent
+            .getSource()
+            .getBindingContext("collabsphereModel")
+            .getObject().ID;
+
+          const oModel = this.getOwnerComponent().getModel("collabsphereModel");
+          try {
+            const oAction = oModel.bindContext("/accessEmployeeDetails(...)");
+            oAction.setParameter("ID", sEmployeeId);
+            await oAction.execute();
+            const oResult = oAction.getBoundContext().getObject();
+
+            this.byId("employeeDetailsAvatar").setSrc(
+              this.formatter.formatEmployeeProfileSrc(
+                oResult.profile,
+                oResult.profileMediaType,
+              ),
+            );
+            this.byId("employeeDetailsAvatar").setInitials(
+              this.formatter.formatEmployeeInitials(oResult.fullName),
+            );
+            this.byId("employeeDetailsName").setText(oResult.fullName);
+            this.byId("employeeDetailsEmail").setText(oResult.email);
+            this.byId("employeeDetailsPosition").setText(oResult.position);
+            this.byId("employeeDetailsActiveStatus").setText(
+              this.formatter.formatEmployeeStatusText(oResult.isActive),
+            );
+            this.byId("employeeDetailsActiveStatus").setState(
+              this.formatter.formatEmployeeStatusState(oResult.isActive),
+            );
+            this.byId("employeeDetailsActiveStatus").setIcon(
+              this.formatter.formatEmployeeStatusIcon(oResult.isActive),
+            );
+
+            const oResumeLink = this.byId("employeeDetailsResumeLink");
+            const oNoResumeText = this.byId("employeeDetailsNoResumeText");
+            if (oResult.resume && oResult.resume.fileName) {
+              oResumeLink.setText(oResult.resume.fileName);
+              oResumeLink.setHref(
+                `data:${oResult.resume.mediaType || "application/octet-stream"};base64,${oResult.resume.file}`,
+              );
+              oResumeLink.setVisible(true);
+              oNoResumeText.setVisible(false);
+            } else {
+              oResumeLink.setVisible(false);
+              oNoResumeText.setVisible(true);
+            }
+
+            this.byId("employeeDetailsLayoutData").setSize("35%");
+            this.byId("employeeDetailsPane").setVisible(true);
+          } catch (error) {
+            console.log("Error accessing employee details: ", error);
+            MessageToast.show(
+              `Error accessing employee details: ${error.message}`,
+            );
+          }
+        },
+
+        onCloseEmployeeDetails() {
+          this.byId("employeeDetailsPane").setVisible(false);
+          this.byId("employeeDetailsLayoutData").setSize("0%");
         },
       },
     );

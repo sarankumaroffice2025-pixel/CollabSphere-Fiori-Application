@@ -16,10 +16,10 @@
             </VBox>
         </content>
         <beginButton>
-            <Button text="Create" type="Emphasized" press="onCreateEmployeePosition"></Button>
+            <Button text="Create" type="Emphasized" press=".onCreateEmployeePosition"></Button>
         </beginButton>
         <endButton>
-            <Button text="Cancel" type="Transparent" press="onCancelCreateEmployeePosition"/>
+            <Button text="Cancel" type="Transparent" press=".onCancelCreateEmployeePosition"/>
         </endButton>
     </Dialog>
 </core:FragmentDefinition>
