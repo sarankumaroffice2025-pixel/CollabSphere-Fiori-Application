@@ -1,1 +1,49 @@
 /* Enter your custom styles here */
+
+/* Home page background image (webapp/utils/Images/background.png), faded
+   with a white overlay so the image's own title/text reads as a light
+   watermark instead of competing with the tile. A plain `opacity` on this
+   element would fade the tile too (it's a child of the same container),
+   so the fade is baked into a second background layer instead - a
+   semi-transparent white gradient stacked on top of the image. */
+.collabsphereHomeBackground {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url(../utils/Images/background.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Light neutral grey tile.
+   collabsphereActiveTile lands on the tile's own root element (same one
+   as sapMGT/OneByOne), so these must be compound selectors, not descendant
+   ones - .collabsphereActiveTile .sapMGT would look for sapMGT nested
+   *inside* it, which never happens since it's the same element. */
+.collabsphereActiveTile.sapMGT.OneByOne {
+  background-color: #a7aaae;
+  border-color: #000000;
+}
+
+.collabsphereActiveTile.sapMGT.OneByOne:hover {
+  background-color: #98999a;
+}
+
+/* Dark text, not white - a light background needs dark text for contrast. */
+.collabsphereTileTitle {
+  color: #000000;
+  text-align: center;
+}
+
+/* Circular outlined badge around the navigation arrow. */
+.collabsphereTileArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid #000000;
+  border-radius: 50%;
+  color: #33383d;
+  flex-shrink: 0;
+}

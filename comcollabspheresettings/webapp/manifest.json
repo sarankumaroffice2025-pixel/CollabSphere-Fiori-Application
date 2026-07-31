@@ -114,12 +114,23 @@
           "target": [
             "TargetManageCollabsphereSettings"
           ]
+        },
+        {
+          "name": "RouteManageCollabsphereConfiguration",
+          "pattern": "configuration:?query:",
+          "target": [
+            "TargetManageCollabsphereConfiguration"
+          ]
         }
       ],
       "targets": {
         "TargetManageCollabsphereSettings": {
           "id": "ManageCollabsphereSettings",
           "name": "ManageCollabsphereSettings"
+        },
+        "TargetManageCollabsphereConfiguration": {
+          "id": "ManageCollabsphereConfiguration",
+          "name": "ManageCollabsphereConfiguration"
         }
       }
     },
