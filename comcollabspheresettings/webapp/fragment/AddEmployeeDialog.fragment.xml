@@ -1,0 +1,39 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Create Employee">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="First Name" required="true" labelFor="employeeFirstNameInput"></Label>
+                    <Input id="employeeFirstNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Last Name" required="true" labelFor="employeeLastNameInput"></Label>
+                    <Input id="employeeLastNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Email" required="true" labelFor="employeeEmailInput"></Label>
+                    <Input id="employeeEmailInput" type="Email" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Department" required="true"></Label>
+                    <ComboBox id="employeeDepartmentComboBox" items="{collabsphereModel>/collabSphereDepartment}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>departmentName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Position" required="true"></Label>
+                    <ComboBox id="employeePositionComboBox" items="{collabsphereModel>/collabSphereEmployeePosition}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>positionName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onCreateEmployee"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelCreateEmployee"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
