@@ -1,0 +1,25 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Create Employee Position">
+        <content>
+            <VBox justifyContent="SpaceBetween">
+                <HBox justifyContent="SpaceBetween" alignItems="Start" class="sapUiSmallMargin">
+                    <Label text="Position Name" required="true" labelFor="positionCreation"></Label>
+                    <Input id="positionCreation" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Start" class="sapUiSmallMargin">
+                    <Label text="Department"></Label>
+                    <ComboBox id="positionDepartmentComboBox" items="{collabsphereModel>/collabSphereDepartment}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>departmentName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press="onCreateEmployeePosition"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press="onCancelCreateEmployeePosition"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

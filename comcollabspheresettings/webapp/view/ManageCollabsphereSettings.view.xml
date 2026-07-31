@@ -1,6 +1,161 @@
-<mvc:View controllerName="comcollabspheresettings.controller.ManageCollabsphereSettings"
+<mvc:View xmlns:f="sap.f" controllerName="comcollabspheresettings.controller.ManageCollabsphereSettings"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    </Page>
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+    <tnt:ToolPage >
+        <tnt:header>
+            <tnt:ToolHeader height="75px">
+                <Button type="Default" icon="sap-icon://menu2" press=".onSideNavigationToggle"></Button>
+                <ToolbarSpacer width="20px"></ToolbarSpacer>
+                <Title text="Manage Collabsphere Settings"></Title>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" expanded="true">
+                <tnt:NavigationList itemPress=".onNavigationItemPress">
+                    <tnt:NavigationListItem key="Department" text="Department" icon="sap-icon://company-view"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="EmployeePosition" text="Employee Position" icon="sap-icon://customer-briefing"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="Employee" text="Employee" icon="sap-icon://employee"></tnt:NavigationListItem>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <f:DynamicPage id="departmentPage" visible="true">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Department"></Title>
+                                <Text text="Configure Departments"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddDepartment" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table items="{collabsphereModel>/collabSphereDepartment}">
+                        <columns>
+                            <Column >
+                                <Text text="Department Name"/>
+                            </Column>
+                            <Column >
+                                <Text text="Active Status"/>
+                            </Column>
+                            <Column>
+                                <Text text="Actions"></Text>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells >
+                                    <Text text="{collabsphereModel>departmentName}"></Text>
+                                    <Text text="{path:'collabsphereModel>activeStatus',formatter:'.formatter.formatActiveStatus'}"></Text>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" press=".onEditDepartment" type="Emphasized"/>
+                                        <Button icon="sap-icon://delete" press=".onDeleteDepartment" type="Emphasized"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="employeePositionPage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox >
+                                <Title text="Employee Position"></Title>
+                                <Text text="Configure Employee Position"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddEmployeePosition" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="employeePositionTable" items="{collabsphereModel>/collabSphereEmployeePosition}">
+                        <columns>
+                            <Column>
+                                <Text text="EmployeePosition"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Department"></Text>
+                            </Column>
+                            <Column >
+                                <Text text="Actions"></Text>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>positionName}"></Text>
+                                    <Text text="{collabsphereModel>department/departmentName}"></Text>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" type="Emphasized" press=".onEditEmployeePosition"></Button>
+                                        <Button icon="sap-icon://delete" type="Emphasized" press=".onDeleteEmployeePosition"></Button>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="employeePage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox >
+                                <Title text="Employees"></Title>
+                                <Text text="Configure Employees"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddEmployee" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="employeeTable" items="{collabsphereModel>/collabSphereEmployee}">
+                        <columns>
+                            <Column>
+                                <Text text="Name"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Email"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Department"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Position"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Active Status"></Text>
+                            </Column>
+                            <Column>
+                                <Text text="Actions"></Text>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>fullName}"></Text>
+                                    <Text text="{collabsphereModel>email}"></Text>
+                                    <Text text="{collabsphereModel>department/departmentName}"></Text>
+                                    <Text text="{collabsphereModel>position/positionName}"></Text>
+                                    <ObjectStatus
+                                        text="{path:'collabsphereModel>isActive', formatter:'.formatter.formatEmployeeStatusText'}"
+                                        state="{path:'collabsphereModel>isActive', formatter:'.formatter.formatEmployeeStatusState'}"
+                                        icon="{path:'collabsphereModel>isActive', formatter:'.formatter.formatEmployeeStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" type="Emphasized" press=".onEditEmployee" enabled="{collabsphereModel>isActive}"></Button>
+                                        <Button icon="sap-icon://delete" type="Emphasized" press=".onDeleteEmployee" enabled="{collabsphereModel>isActive}"></Button>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+        </tnt:mainContents>
+    </tnt:ToolPage>
 </mvc:View>
