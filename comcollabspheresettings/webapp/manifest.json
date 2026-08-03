@@ -43,8 +43,8 @@
   "sap.ui": {
     "technology": "UI5",
     "icons": {
-      "icon": "",
-      "favIcon": "",
+      "icon": "utils/Images/logo.png",
+      "favIcon": "utils/Images/logo.png",
       "phone": "",
       "phone@2": "",
       "tablet": "",
@@ -121,6 +121,20 @@
           "target": [
             "TargetManageCollabsphereConfiguration"
           ]
+        },
+        {
+          "name": "RouteManageCorporateClientConfiguration",
+          "pattern": "corporateClient:?query:",
+          "target": [
+            "TargetManageCorporateClientConfiguration"
+          ]
+        },
+        {
+          "name": "RouteManageProjectConfiguration",
+          "pattern": "project:?query:",
+          "target": [
+            "TargetManageProjectConfiguration"
+          ]
         }
       ],
       "targets": {
@@ -131,6 +145,14 @@
         "TargetManageCollabsphereConfiguration": {
           "id": "ManageCollabsphereConfiguration",
           "name": "ManageCollabsphereConfiguration"
+        },
+        "TargetManageCorporateClientConfiguration": {
+          "id": "ManageCorporateClientConfiguration",
+          "name": "ManageCorporateClientConfiguration"
+        },
+        "TargetManageProjectConfiguration": {
+          "id": "ManageProjectConfiguration",
+          "name": "ManageProjectConfiguration"
         }
       }
     },

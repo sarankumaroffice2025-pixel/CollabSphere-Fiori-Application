@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Assign Team Members to Project" id="addTeamAssignmentDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Project" required="true"></Label>
+                    <ComboBox id="teamAssignmentProjectComboBox" items="{collabsphereModel>/collabSphereProject}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>title}"></core:Item>
+                    </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Team Members" required="true"></Label>
+                    <MultiComboBox id="teamAssignmentEmployeesMultiComboBox" items="{collabsphereModel>/collabSphereEmployee}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>fullName}"></core:Item>
+                    </MultiComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveTeamAssignment"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelTeamAssignment"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

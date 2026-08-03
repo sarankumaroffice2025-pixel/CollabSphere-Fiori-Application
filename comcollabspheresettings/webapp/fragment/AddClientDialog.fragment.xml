@@ -1,0 +1,33 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Create Client">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="First Name" required="true" labelFor="clientFirstNameInput"></Label>
+                    <Input id="clientFirstNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Last Name" required="true" labelFor="clientLastNameInput"></Label>
+                    <Input id="clientLastNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Email" required="true" labelFor="clientEmailInput"></Label>
+                    <Input id="clientEmailInput" type="Email" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Corporate" required="true"></Label>
+                    <ComboBox id="clientCorporateComboBox" items="{collabsphereModel>/collabSphereCorporate}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>corporateName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onCreateClient"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelCreateClient"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

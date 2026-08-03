@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Assign Approvers to Project" id="addApproverAssignmentDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Project" required="true"></Label>
+                    <ComboBox id="approverAssignmentProjectComboBox" items="{collabsphereModel>/collabSphereProject}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>title}"></core:Item>
+                    </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Approvers" required="true"></Label>
+                    <MultiComboBox id="approverAssignmentEmployeesMultiComboBox" items="{collabsphereModel>/collabSphereEmployee}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>fullName}"></core:Item>
+                    </MultiComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveApproverAssignment"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelApproverAssignment"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -33,11 +33,20 @@ sap.ui.define(
         },
 
         formatter: {
-          formatActiveStatus: function (oStatus) {
-            if (oStatus === "Yes" || oStatus === true) {
-              return "Active";
-            }
-            return "Inactive";
+          formatActiveStatusText: function (oStatus) {
+            return oStatus === "Yes" || oStatus === true
+              ? "Active"
+              : "Inactive";
+          },
+
+          formatActiveStatusState: function (oStatus) {
+            return oStatus === "Yes" || oStatus === true ? "Success" : "Error";
+          },
+
+          formatActiveStatusIcon: function (oStatus) {
+            return oStatus === "Yes" || oStatus === true
+              ? "sap-icon://status-positive"
+              : "sap-icon://status-negative";
           },
 
           formatEmployeeStatusText: function (oStatus) {
@@ -158,7 +167,7 @@ sap.ui.define(
         },
 
         async onSideNavigationToggle(oEvent) {
-          const oSideNavigation = this.byId("sideNavigation");
+          const oSideNavigation = this.byId("configurationSideNavigation");
           oSideNavigation.getExpanded()
             ? oSideNavigation.setExpanded(false)
             : oSideNavigation.setExpanded(true);

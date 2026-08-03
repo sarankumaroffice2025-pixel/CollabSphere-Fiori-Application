@@ -14,7 +14,25 @@
   background-repeat: no-repeat;
 }
 
-/* Light neutral grey tile.
+/* Shared tile content layout/shape - color comes from the per-tile rules
+   further down, scoped by each tile's own class, since different tiles
+   need different text/border colors for contrast against their background. */
+.collabsphereTileTitle {
+  text-align: center;
+}
+
+.collabsphereTileArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Manage Collabsphere Configuration - light neutral grey, dark text.
    collabsphereActiveTile lands on the tile's own root element (same one
    as sapMGT/OneByOne), so these must be compound selectors, not descendant
    ones - .collabsphereActiveTile .sapMGT would look for sapMGT nested
@@ -28,22 +46,87 @@
   background-color: #98999a;
 }
 
-/* Dark text, not white - a light background needs dark text for contrast. */
-.collabsphereTileTitle {
+.collabsphereActiveTile .collabsphereTileTitle {
   color: #000000;
-  text-align: center;
 }
 
-/* Circular outlined badge around the navigation arrow. */
-.collabsphereTileArrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  box-sizing: border-box;
+.collabsphereActiveTile .collabsphereTileArrow {
   border: 1px solid #000000;
-  border-radius: 50%;
   color: #33383d;
-  flex-shrink: 0;
+}
+
+/* Corporate & Client Management - green, white text. */
+.collabsphereCorporateTile.sapMGT.OneByOne {
+  background-color: #2e7d32;
+  border-color: #1b5e20;
+}
+
+.collabsphereCorporateTile.sapMGT.OneByOne:hover {
+  background-color: #266b2a;
+}
+
+.collabsphereCorporateTile .collabsphereTileTitle {
+  color: #ffffff;
+}
+
+.collabsphereCorporateTile .collabsphereTileArrow {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+/* Project Management - blue, white text. */
+.collabsphereProjectTile.sapMGT.OneByOne {
+  background-color: #1565c0;
+  border-color: #0d47a1;
+}
+
+.collabsphereProjectTile.sapMGT.OneByOne:hover {
+  background-color: #11569e;
+}
+
+.collabsphereProjectTile .collabsphereTileTitle {
+  color: #ffffff;
+}
+
+.collabsphereProjectTile .collabsphereTileArrow {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+/* Task Management - amber/orange, white text. */
+.collabsphereTaskTile.sapMGT.OneByOne {
+  background-color: #ef6c00;
+  border-color: #b34700;
+}
+
+.collabsphereTaskTile.sapMGT.OneByOne:hover {
+  background-color: #d35e00;
+}
+
+.collabsphereTaskTile .collabsphereTileTitle {
+  color: #ffffff;
+}
+
+.collabsphereTaskTile .collabsphereTileArrow {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+/* Collabsphere Visual - blue (same family as Project Management), white text. */
+.collabsphereVisualTile.sapMGT.OneByOne {
+  background-color: #1565c0;
+  border-color: #0d47a1;
+}
+
+.collabsphereVisualTile.sapMGT.OneByOne:hover {
+  background-color: #11569e;
+}
+
+.collabsphereVisualTile .collabsphereTileTitle {
+  color: #ffffff;
+}
+
+.collabsphereVisualTile .collabsphereTileArrow {
+  border: 1px solid #ffffff;
+  color: #ffffff;
 }
