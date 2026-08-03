@@ -1,0 +1,185 @@
+<mvc:View xmlns:f="sap.f" controllerName="comcollabspheresettings.controller.ManageProjectConfiguration"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+    <tnt:ToolPage >
+        <tnt:header>
+            <tnt:ToolHeader height="75px">
+                <Button type="Default" icon="sap-icon://menu2" press=".onSideNavigationToggle"></Button>
+                <ToolbarSpacer width="20px"></ToolbarSpacer>
+                <Button type="Transparent" icon="sap-icon://home" press=".onNavigateHome"></Button>
+                <Title text="Project Management"></Title>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="projectSideNavigation" expanded="true">
+                <tnt:NavigationList itemPress=".onNavigationItemPress">
+                    <tnt:NavigationListItem key="Project" text="Project" icon="sap-icon://capital-projects"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="ClientAssignation" text="Client Assignation" icon="sap-icon://customer-financial-fact-sheet"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="ProjectApproval" text="Project Approval" icon="sap-icon://approvals"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="TeamAssignation" text="Team Assignation" icon="sap-icon://group"></tnt:NavigationListItem>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <f:DynamicPage id="projectPage" visible="true">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Project"></Title>
+                                <Text text="Configure Projects"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddProject" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="projectTable" items="{collabsphereModel>/collabSphereProject}">
+                        <columns>
+                            <Column><Text text="Title"/></Column>
+                            <Column><Text text="Corporate"/></Column>
+                            <Column><Text text="Start Date"/></Column>
+                            <Column><Text text="End Date"/></Column>
+                            <Column><Text text="Budget"/></Column>
+                            <Column><Text text="Approval Status"/></Column>
+                            <Column><Text text="Active Status"/></Column>
+                            <Column><Text text="Actions"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>title}"></Text>
+                                    <Text text="{collabsphereModel>corporate/corporateName}"></Text>
+                                    <Text text="{collabsphereModel>startDate}"></Text>
+                                    <Text text="{collabsphereModel>endDate}"></Text>
+                                    <Text text="{collabsphereModel>budget}"></Text>
+                                    <ObjectStatus
+                                        text="{collabsphereModel>approvedStatus}"
+                                        state="{path:'collabsphereModel>approvedStatus', formatter:'.formatter.formatApprovalStatusState'}"
+                                        icon="{path:'collabsphereModel>approvedStatus', formatter:'.formatter.formatApprovalStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <ObjectStatus
+                                        text="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusText'}"
+                                        state="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusState'}"
+                                        icon="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" press=".onEditProject" type="Emphasized" enabled="{collabsphereModel>activeStatus}"/>
+                                        <Button icon="sap-icon://delete" press=".onDeleteProject" type="Emphasized" enabled="{collabsphereModel>activeStatus}"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="clientAssignationPage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Client Assignation"></Title>
+                                <Text text="Assign Clients to Projects"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddClientAssignment" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="projectClientsTable" items="{collabsphereModel>/collabSphereProjectClient}">
+                        <columns>
+                            <Column><Text text="Project"/></Column>
+                            <Column><Text text="Client"/></Column>
+                            <Column><Text text="Corporate"/></Column>
+                            <Column><Text text="Actions"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>project/title}"></Text>
+                                    <Text text="{collabsphereModel>client/clientFullName}"></Text>
+                                    <Text text="{collabsphereModel>corporate/corporateName}"></Text>
+                                    <Button icon="sap-icon://delete" type="Emphasized" press=".onDeleteClientAssignment"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="projectApprovalPage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Project Approval"></Title>
+                                <Text text="Assign and Decide Project Approvers"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddApproverAssignment" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="projectApproversTable" items="{collabsphereModel>/collabSphereProjectAprrover}">
+                        <columns>
+                            <Column><Text text="Project"/></Column>
+                            <Column><Text text="Approver"/></Column>
+                            <Column><Text text="Status"/></Column>
+                            <Column><Text text="Comment"/></Column>
+                            <Column><Text text="Actions"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>project/title}"></Text>
+                                    <Text text="{collabsphereModel>approver/fullName}"></Text>
+                                    <ObjectStatus
+                                        text="{collabsphereModel>approvalStatus}"
+                                        state="{path:'collabsphereModel>approvalStatus', formatter:'.formatter.formatApprovalStatusState'}"
+                                        icon="{path:'collabsphereModel>approvalStatus', formatter:'.formatter.formatApprovalStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <Text text="{collabsphereModel>comment}"></Text>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" type="Emphasized" press=".onEditProjectApprover"/>
+                                        <Button icon="sap-icon://delete" type="Emphasized" press=".onDeleteApproverAssignment"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="teamAssignationPage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Team Assignation"></Title>
+                                <Text text="Assign Employees to Project Teams"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddTeamAssignment" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="projectTeamTable" items="{collabsphereModel>/collabSphereProjectTeam}">
+                        <columns>
+                            <Column><Text text="Project"/></Column>
+                            <Column><Text text="Team Member"/></Column>
+                            <Column><Text text="Actions"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells>
+                                    <Text text="{collabsphereModel>project/title}"></Text>
+                                    <Text text="{collabsphereModel>employeeName}"></Text>
+                                    <Button icon="sap-icon://delete" type="Emphasized" press=".onDeleteTeamAssignment"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

@@ -1,0 +1,125 @@
+<mvc:View xmlns:f="sap.f" controllerName="comcollabspheresettings.controller.ManageCorporateClientConfiguration"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+    <tnt:ToolPage >
+        <tnt:header>
+            <tnt:ToolHeader height="75px">
+                <Button type="Default" icon="sap-icon://menu2" press=".onSideNavigationToggle"></Button>
+                <ToolbarSpacer width="20px"></ToolbarSpacer>
+                <Button type="Transparent" icon="sap-icon://home" press=".onNavigateHome"></Button>
+                <Title text="Corporate &amp; Client Management"></Title>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="corporateClientSideNavigation" expanded="true">
+                <tnt:NavigationList itemPress=".onNavigationItemPress">
+                    <tnt:NavigationListItem key="Corporate" text="Corporate" icon="sap-icon://building"></tnt:NavigationListItem>
+                    <tnt:NavigationListItem key="Client" text="Client" icon="sap-icon://customer"></tnt:NavigationListItem>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <f:DynamicPage id="corporatePage" visible="true">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Corporate"></Title>
+                                <Text text="Configure Corporate"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddCorporate" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="corporateTable" items="{collabsphereModel>/collabSphereCorporate}">
+                        <columns>
+                            <Column >
+                                <Text text="Corporate Name"/>
+                            </Column>
+                            <Column >
+                                <Text text="Corporate URL"/>
+                            </Column>
+                            <Column >
+                                <Text text="Active Status"/>
+                            </Column>
+                            <Column>
+                                <Text text="Actions"></Text>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells >
+                                    <Text text="{collabsphereModel>corporateName}"></Text>
+                                    <Text text="{collabsphereModel>corporateURL}"></Text>
+                                    <ObjectStatus
+                                        text="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusText'}"
+                                        state="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusState'}"
+                                        icon="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" press=".onEditCorporate" type="Emphasized"/>
+                                        <Button icon="sap-icon://delete" press=".onDeleteCorporate" type="Emphasized"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+            <f:DynamicPage id="clientPage" visible="false">
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox justifyContent="SpaceBetween">
+                                <Title text="Client"></Title>
+                                <Text text="Configure Client"></Text>
+                            </VBox>
+                            <Button text="Add" icon="sap-icon://add" press=".onAddClient" type="Emphasized"></Button>
+                        </HBox>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <Table id="clientTable" items="{collabsphereModel>/collabSphereClient}">
+                        <columns>
+                            <Column >
+                                <Text text="Name"/>
+                            </Column>
+                            <Column >
+                                <Text text="Email"/>
+                            </Column>
+                            <Column >
+                                <Text text="Corporate"/>
+                            </Column>
+                            <Column >
+                                <Text text="Active Status"/>
+                            </Column>
+                            <Column>
+                                <Text text="Actions"></Text>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem >
+                                <cells >
+                                    <Text text="{collabsphereModel>clientFullName}"></Text>
+                                    <Text text="{collabsphereModel>clientEmail}"></Text>
+                                    <Text text="{collabsphereModel>corporate/corporateName}"></Text>
+                                    <ObjectStatus
+                                        text="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusText'}"
+                                        state="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusState'}"
+                                        icon="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusIcon'}"
+                                    ></ObjectStatus>
+                                    <HBox justifyContent="SpaceBetween" width="80px">
+                                        <Button icon="sap-icon://edit" press=".onEditClient" type="Emphasized"/>
+                                        <Button icon="sap-icon://delete" press=".onDeleteClient" type="Emphasized"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </f:content>
+            </f:DynamicPage>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

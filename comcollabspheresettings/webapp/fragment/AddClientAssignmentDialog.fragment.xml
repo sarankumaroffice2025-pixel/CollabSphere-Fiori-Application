@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Assign Clients to Project" id="addClientAssignmentDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Project" required="true"></Label>
+                    <ComboBox id="clientAssignmentProjectComboBox" items="{collabsphereModel>/collabSphereProject}" selectionChange=".onClientAssignmentProjectChange">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>title}"></core:Item>
+                    </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Clients" required="true"></Label>
+                    <MultiComboBox id="clientAssignmentClientsMultiComboBox" items="{collabsphereModel>/collabSphereClient}" enabled="false">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>clientFullName}"></core:Item>
+                    </MultiComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveClientAssignment"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelClientAssignment"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

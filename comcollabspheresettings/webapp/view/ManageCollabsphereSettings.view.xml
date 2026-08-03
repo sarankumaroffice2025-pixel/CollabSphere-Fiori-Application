@@ -4,7 +4,9 @@
     xmlns="sap.m">
     <Page showHeader="false" class="collabsphereHomeBackground">
         <content>
-            <FlexBox wrap="Wrap" class="sapUiMediumMargin">
+            <VBox class="sapUiMediumMargin collabsphereHomeSection">
+                <Title text="{i18n>homeAdministrationSectionTitle}" level="H2" class="sapUiSmallMarginBottom"></Title>
+                <FlexBox wrap="Wrap">
                 <GenericTile
                     class="sapUiTinyMargin collabsphereActiveTile"
                     frameType="OneByOne"
@@ -22,7 +24,81 @@
                         </TileContent>
                     </tileContent>
                 </GenericTile>
-            </FlexBox>
+                <GenericTile
+                    class="sapUiTinyMargin collabsphereCorporateTile"
+                    frameType="OneByOne"
+                    press=".onCorporateClientTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <VBox alignItems="Center" justifyContent="Center" height="100%" class="collabsphereTileContent">
+                                    <HBox justifyContent="Center" alignItems="Center">
+                                        <Text text="{i18n>homeCorporateClientTileTitle}" wrapping="true" class="collabsphereTileTitle"></Text>
+                                        <core:Icon src="sap-icon://slim-arrow-right" size="1rem" class="collabsphereTileArrow sapUiTinyMarginBegin"></core:Icon>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiTinyMargin collabsphereProjectTile"
+                    frameType="OneByOne"
+                    press=".onProjectManagementTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <VBox alignItems="Center" justifyContent="Center" height="100%" class="collabsphereTileContent">
+                                    <HBox justifyContent="Center" alignItems="Center">
+                                        <Text text="{i18n>homeProjectManagementTileTitle}" wrapping="true" class="collabsphereTileTitle"></Text>
+                                        <core:Icon src="sap-icon://slim-arrow-right" size="1rem" class="collabsphereTileArrow sapUiTinyMarginBegin"></core:Icon>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                </FlexBox>
+            </VBox>
+            <VBox class="sapUiMediumMargin collabsphereHomeSection">
+                <Title text="{i18n>homeApplicationSectionTitle}" level="H2" class="sapUiSmallMarginBottom"></Title>
+                <FlexBox wrap="Wrap">
+                <GenericTile
+                    class="sapUiTinyMargin collabsphereTaskTile"
+                    frameType="OneByOne"
+                    press=".onTaskManagementTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <VBox alignItems="Center" justifyContent="Center" height="100%" class="collabsphereTileContent">
+                                    <HBox justifyContent="Center" alignItems="Center">
+                                        <Text text="{i18n>homeTaskManagementTileTitle}" wrapping="true" class="collabsphereTileTitle"></Text>
+                                        <core:Icon src="sap-icon://slim-arrow-right" size="1rem" class="collabsphereTileArrow sapUiTinyMarginBegin"></core:Icon>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiTinyMargin collabsphereVisualTile"
+                    frameType="OneByOne"
+                    press=".onCollabsphereVisualTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <VBox alignItems="Center" justifyContent="Center" height="100%" class="collabsphereTileContent">
+                                    <HBox justifyContent="Center" alignItems="Center">
+                                        <Text text="{i18n>homeCollabsphereVisualTileTitle}" wrapping="true" class="collabsphereTileTitle"></Text>
+                                        <core:Icon src="sap-icon://slim-arrow-right" size="1rem" class="collabsphereTileArrow sapUiTinyMarginBegin"></core:Icon>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                </FlexBox>
+            </VBox>
         </content>
     </Page>
 </mvc:View>

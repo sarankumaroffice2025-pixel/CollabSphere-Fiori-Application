@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Create Project">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Title" required="true" labelFor="projectTitleInput"></Label>
+                    <Input id="projectTitleInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Description"></Label>
+                    <TextArea id="projectDescriptionInput" rows="3" width="200px"></TextArea>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Start Date" required="true"></Label>
+                    <DatePicker id="projectStartDatePicker"></DatePicker>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="End Date" required="true"></Label>
+                    <DatePicker id="projectEndDatePicker"></DatePicker>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Budget" required="true"></Label>
+                    <Input id="projectBudgetInput" type="Number"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Corporate" required="true"></Label>
+                    <ComboBox id="projectCorporateComboBox" items="{collabsphereModel>/collabSphereCorporate}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>corporateName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onCreateProject"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelCreateProject"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Create Corporate">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Corporate Name" required="true" labelFor="corporateNameInput"></Label>
+                    <Input id="corporateNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Corporate URL" required="true" labelFor="corporateURLInput"></Label>
+                    <Input id="corporateURLInput" type="Text" required="true"></Input>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onCreateCorporate"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelCreateCorporate"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

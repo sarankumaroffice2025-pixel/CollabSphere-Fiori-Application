@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Update Approval" id="editProjectApproverDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <!-- Pending/Approved/Rejected are a best guess - verify against
+                         the backend's actual "approvalStatus" enum member names. -->
+                    <Label text="Approval Status"></Label>
+                    <Select id="editApproverStatusSelect">
+                        <core:Item key="Pending" text="Pending"></core:Item>
+                        <core:Item key="Approved" text="Approved"></core:Item>
+                        <core:Item key="Rejected" text="Rejected"></core:Item>
+                    </Select>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Comment"></Label>
+                    <TextArea id="editApproverCommentInput" rows="3" width="200px"></TextArea>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveProjectApproverDecision"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Transparent" press=".onCancelProjectApproverDecision"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

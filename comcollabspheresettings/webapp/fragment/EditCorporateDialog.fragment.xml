@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Edit Corporate" id="editCorporateDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="Corporate Name" required="true" labelFor="editCorporateNameInput"></Label>
+                    <Input id="editCorporateNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Corporate URL" required="true" labelFor="editCorporateURLInput"></Label>
+                    <Input id="editCorporateURLInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Active Status:" />
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="Inactive"></Text>
+                        <Switch id="editCorporateSwitch"/>
+                        <Text text="Active"></Text>
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" icon="sap-icon://save" press=".onSaveEditCorporate" type="Emphasized"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelEditCorporate"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

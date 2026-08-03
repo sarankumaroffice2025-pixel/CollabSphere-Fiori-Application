@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Edit Client" id="editClientDialog">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Label text="First Name" required="true" labelFor="editClientFirstNameInput"></Label>
+                    <Input id="editClientFirstNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Last Name" required="true" labelFor="editClientLastNameInput"></Label>
+                    <Input id="editClientLastNameInput" type="Text" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Email" required="true" labelFor="editClientEmailInput"></Label>
+                    <Input id="editClientEmailInput" type="Email" required="true"></Input>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Corporate" required="true"></Label>
+                    <ComboBox id="editClientCorporateComboBox" items="{collabsphereModel>/collabSphereCorporate}">
+                        <core:Item key="{collabsphereModel>ID}" text="{collabsphereModel>corporateName}"></core:Item>
+                    </ComboBox>
+                </HBox>
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Active Status:" />
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="Inactive"></Text>
+                        <Switch id="editClientSwitch"/>
+                        <Text text="Active"></Text>
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" icon="sap-icon://save" press=".onSaveEditClient" type="Emphasized"></Button>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelEditClient"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

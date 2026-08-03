@@ -9,11 +9,11 @@
                 <Button type="Default" icon="sap-icon://menu2" press=".onSideNavigationToggle"></Button>
                 <ToolbarSpacer width="20px"></ToolbarSpacer>
                 <Button type="Transparent" icon="sap-icon://home" press=".onNavigateHome"></Button>
-                <Title text="Manage Collabsphere Settings"></Title>
+                <Title text="Manage Employee Settings"></Title>
             </tnt:ToolHeader>
         </tnt:header>
         <tnt:sideContent>
-            <tnt:SideNavigation id="sideNavigation" expanded="true">
+            <tnt:SideNavigation id="configurationSideNavigation" expanded="true">
                 <tnt:NavigationList itemPress=".onNavigationItemPress">
                     <tnt:NavigationListItem key="Department" text="Department" icon="sap-icon://company-view"></tnt:NavigationListItem>
                     <tnt:NavigationListItem key="EmployeePosition" text="Employee Position" icon="sap-icon://customer-briefing"></tnt:NavigationListItem>
@@ -51,7 +51,11 @@
                             <ColumnListItem >
                                 <cells >
                                     <Text text="{collabsphereModel>departmentName}"></Text>
-                                    <Text text="{path:'collabsphereModel>activeStatus',formatter:'.formatter.formatActiveStatus'}"></Text>
+                                    <ObjectStatus
+                                        text="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusText'}"
+                                        state="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusState'}"
+                                        icon="{path:'collabsphereModel>activeStatus', formatter:'.formatter.formatActiveStatusIcon'}"
+                                    ></ObjectStatus>
                                     <HBox justifyContent="SpaceBetween" width="80px">
                                         <Button icon="sap-icon://edit" press=".onEditDepartment" type="Emphasized"/>
                                         <Button icon="sap-icon://delete" press=".onDeleteDepartment" type="Emphasized"/>
